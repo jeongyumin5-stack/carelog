@@ -3,268 +3,383 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6faf7">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f2">
 <title>CareLog</title>
 <style>
+:root {
+  --bg:#f6f7f2; --card:#fff; --green:#244c3c;
+  --green2:#e8f0e9; --text:#202923; --muted:#87918a;
+  --line:#edf0eb; --orange:#e9a45c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f6faf7;color:#202923;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-header{padding:25px 22px;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:49px;height:49px;background:#e6f0e9;border-radius:17px;display:grid;place-items:center;color:#547c63;font-size:25px;font-weight:bold}
-h1{font-size:26px;margin:0}
-main{max-width:700px;margin:auto;padding:8px 20px 120px}
-.sub{color:#89938d;margin-top:5px;font-size:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.stat{background:white;border:1px solid #e6ece7;border-radius:20px;padding:20px}
-.stat.warning{background:#fff4e9}
-.stat p{margin:0;color:#758078;font-size:14px}
-.stat strong{display:block;font-size:36px;margin-top:15px}
-h2{font-size:21px;margin:30px 0 15px}
-.card{background:white;border:1px solid #e7ede8;border-radius:18px;padding:17px;margin-bottom:12px}
-.card-top{display:flex;justify-content:space-between;gap:10px}
-.card h3{margin:0 0 8px;font-size:18px}
-.muted{color:#89938d;font-size:13px;margin:5px 0}
-.tag{display:inline-block;background:#eaf3ed;color:#547c63;padding:6px 10px;border-radius:20px;font-size:12px}
-.tag.due{background:#fff0df;color:#b76d29}
-button{cursor:pointer;font-family:inherit}
-.action{border:0;border-radius:11px;padding:10px 13px;font-weight:650}
-.complete{background:#eaf3ed;color:#547c63}
-.delete{background:#f3f4f3;color:#858b87}
-.edit{background:#edf1f8;color:#53739c}
-.empty{text-align:center;background:white;border:1px dashed #dce5df;border-radius:18px;padding:30px 15px;color:#89938d;font-size:14px}
-.empty strong{display:block;color:#333;margin-bottom:8px;font-size:16px}
-.bottom-buttons{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:0 14px;z-index:4}
-.add{background:#547c63;color:white;border:0;border-radius:18px;padding:17px 18px;font-size:15px;font-weight:bold;box-shadow:0 8px 25px #547c6333;flex:1;max-width:220px}
-.add.secondary{background:#789c85}
-.modal{display:none;position:fixed;inset:0;background:#0007;z-index:5;align-items:flex-end;justify-content:center}
-.modal.show{display:flex}
-.panel{background:white;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:25px 22px 35px;border-radius:25px 25px 0 0}
-.panel h2{margin:0 0 20px}
-label{display:block;font-size:14px;font-weight:650;margin:15px 0 7px}
-input,select{width:100%;padding:14px;border:1px solid #dfe7e1;border-radius:12px;font-size:16px;background:#fafcfb}
-.buttons{display:flex;gap:10px;margin-top:22px}
-.buttons button{flex:1;padding:15px;border:0;border-radius:12px;font-size:15px;font-weight:bold}
-.cancel{background:#eff2f0;color:#555}
-.save{background:#547c63;color:white}
-.history{border-left:3px solid #dcebe1;padding-left:13px;margin:12px 0}
-@media(min-width:600px){.modal{align-items:center}.panel{border-radius:24px}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:620px;margin:auto;padding:24px 19px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px;color:var(--green)}
+.logo span{color:#9bb4a2}
+.profile{width:42px;height:42px;border-radius:50%;background:var(--green2);
+ display:grid;place-items:center;font-size:20px}
+.hello{font-size:14px;color:var(--muted);margin-bottom:7px}
+h1{font-size:29px;line-height:1.3;letter-spacing:-1.2px;margin:0 0 22px}
+h1 em{font-style:normal;color:var(--green)}
+.hero{background:var(--green);color:white;border-radius:25px;padding:23px;
+ position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+ background:#ffffff0d;right:-50px;top:-65px}
+.hero small{color:#c5d8ca;font-size:13px}
+.hero strong{display:block;font-size:27px;margin:10px 0 5px}
+.hero p{font-size:13px;color:#d2e0d5;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px}
+.stat{background:var(--card);padding:17px;border-radius:19px;border:1px solid var(--line)}
+.stat .label{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:8px;letter-spacing:-1px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}
+.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}
+.subtle{border:0;background:none;color:var(--green);font-size:13px;font-weight:700}
+.task,.product{background:var(--card);border:1px solid var(--line);
+ border-radius:19px;padding:16px;margin-bottom:11px}
+.task{display:flex;align-items:center;gap:13px}
+.task-icon,.product-icon{width:45px;height:45px;border-radius:15px;
+ background:var(--green2);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.task-info{flex:1;min-width:0}
+.task-info strong,.product strong{font-size:14px}
+.task-info p,.product p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.pill{font-size:11px;padding:6px 9px;border-radius:20px;
+ background:#fff1df;color:#a66a27;white-space:nowrap}
+.done{background:#e9f3eb;color:#477454}
+.product{display:flex;align-items:center;gap:13px}
+.product-info{flex:1;min-width:0}
+.product-info p{overflow-wrap:anywhere}
+.delete{border:0;background:#f5f6f3;color:#929b94;border-radius:10px;padding:8px}
+.empty{text-align:center;padding:28px 15px;background:#fff;border-radius:18px;
+ color:var(--muted);font-size:13px;border:1px dashed #dce4dc}
+.primary{background:var(--green);color:white;border:0;border-radius:15px;
+ padding:15px 18px;font-weight:750}
+.secondary{background:var(--green2);color:var(--green);border:0;
+ border-radius:15px;padding:15px 18px;font-weight:750}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;
+ backdrop-filter:blur(14px);border-top:1px solid var(--line);
+ display:flex;justify-content:center;z-index:5}
+.nav{width:min(620px,100%);display:flex;justify-content:space-around;padding:12px 8px 20px}
+.nav button{background:none;border:0;color:var(--muted);font-size:11px;
+ display:flex;flex-direction:column;align-items:center;gap:5px;min-width:75px}
+.nav button b{font-size:21px;font-weight:500}
+.nav button.active{color:var(--green);font-weight:800}
+.page{display:none}.page.active{display:block}
+.overlay{display:none;position:fixed;inset:0;background:#14231db0;
+ z-index:10;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.show{display:flex}
+.modal{background:var(--bg);width:min(600px,100%);border-radius:25px 25px 18px 18px;
+ padding:23px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{font-size:20px;margin:0}
+.close{border:0;background:#e9ede7;border-radius:50%;width:35px;height:35px;font-size:19px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#536158}
+.field input,.field select{width:100%;padding:14px;border:1px solid #e1e7df;
+ border-radius:13px;background:white;outline:none;color:var(--text)}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.modal .primary{width:100%;margin-top:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+.history-item{font-size:13px;padding:13px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">
-  <div class="logo-icon">C</div>
-  <div><h1>CareLog</h1><div class="sub">우리 집 가전 관리</div></div>
- </div>
- <span>🏠</span>
-</header>
+<div class="app">
+  <header class="top">
+    <div class="logo">Care<span>Log.</span></div>
+    <div class="profile">⌂</div>
+  </header>
 
-<main>
- <div class="stats">
-  <div class="stat"><p>등록된 가전</p><strong id="total">0</strong></div>
-  <div class="stat warning"><p>관리 예정</p><strong id="due">0</strong></div>
- </div>
+  <main>
+    <section class="page active" id="homePage">
+      <div class="hello">나의 생활 관리</div>
+      <h1>소중한 가전,<br><em>똑똑하게 관리하기.</em></h1>
+      <div class="hero">
+        <small>CARELOG DASHBOARD</small>
+        <strong id="heroCount">0개의 가전제품</strong>
+        <p>오늘도 나의 제품을 꼼꼼하게 관리해 보세요.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="label">등록된 제품</span><strong id="productCount">0</strong></div>
+        <div class="stat"><span class="label">관리 예정</span><strong id="taskCount">0</strong></div>
+      </div>
+      <div class="section-head"><h2>다가오는 관리 일정</h2>
+        <button class="subtle" onclick="switchPage('schedule')">전체 보기 →</button>
+      </div>
+      <div id="homeTasks"></div>
+      <div class="actions">
+        <button class="primary" onclick="openProduct()">＋ 제품 등록</button>
+        <button class="secondary" onclick="openTask()">＋ 일정 추가</button>
+      </div>
+      <div class="section-head"><h2>나의 가전제품</h2>
+        <button class="subtle" onclick="switchPage('products')">전체 보기 →</button>
+      </div>
+      <div id="homeProducts"></div>
+    </section>
 
- <h2>📅 관리 일정</h2>
- <div id="upcoming"></div>
+    <section class="page" id="productsPage">
+      <div class="hello">MY COLLECTION</div>
+      <h1>나의 <em>가전제품</em></h1>
+      <div class="section-head"><h2>등록된 제품</h2>
+        <button class="subtle" onclick="openProduct()">＋ 추가</button>
+      </div>
+      <div id="allProducts"></div>
+    </section>
 
- <h2>내 가전제품</h2>
- <div id="products"></div>
-
- <h2>관리 이력</h2>
- <div id="history"></div>
-</main>
-
-<div class="bottom-buttons">
- <button class="add secondary" onclick="openModal('product')">＋ 제품 등록</button>
- <button class="add" onclick="openModal('task')">＋ 관리 일정</button>
+    <section class="page" id="schedulePage">
+      <div class="hello">MAINTENANCE</div>
+      <h1>관리 <em>일정</em></h1>
+      <div class="section-head"><h2>관리할 항목</h2>
+        <button class="subtle" onclick="openTask()">＋ 추가</button>
+      </div>
+      <div id="allTasks"></div>
+      <div class="section-head"><h2>완료 기록</h2></div>
+      <div id="history"></div>
+    </section>
+  </main>
 </div>
 
-<div class="modal" id="modal">
- <div class="panel">
-  <h2 id="modalTitle">가전제품 등록</h2>
-  <form id="form">
-   <div id="productFields">
-    <label>제품명 *</label>
-    <input id="name" placeholder="예: 삼성 냉장고" required>
-    <label>브랜드</label>
-    <input id="brand" placeholder="예: 삼성전자">
-    <label>제품 종류</label>
-    <select id="category">
-     <option>냉장고</option><option>세탁기</option>
-     <option>에어컨</option><option>TV</option>
-     <option>청소기</option><option>공기청정기</option>
-     <option>정수기</option><option>기타</option>
-    </select>
-    <label>구매일</label>
-    <input id="purchase" type="date">
-   </div>
-   <div id="taskFields">
-    <label>관리할 제품 *</label>
-    <select id="taskProduct" required></select>
-    <label>관리 내용 *</label>
-    <input id="taskName" placeholder="예: 에어컨 필터 청소" required>
-    <label>관리 예정일 *</label>
-    <input id="taskDate" type="date" required>
-    <label>반복 주기 (일)</label>
-    <input id="interval" type="number" min="1" placeholder="예: 30">
-   </div>
-   <div class="buttons">
-    <button type="button" class="cancel" onclick="closeModal()">취소</button>
-    <button class="save" type="submit">저장하기</button>
-   </div>
-  </form>
- </div>
+<nav class="bottom">
+  <div class="nav">
+    <button class="active" data-page="home"><b>⌂</b>홈</button>
+    <button data-page="products"><b>▦</b>가전제품</button>
+    <button data-page="schedule"><b>◷</b>관리 일정</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">제품 등록</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <form id="productForm">
+      <div class="field"><label>제품 이름</label><input id="pName" placeholder="예: 삼성 냉장고" required></div>
+      <div class="field"><label>제품 종류</label>
+        <select id="pCategory">
+          <option>냉장고</option><option>세탁기</option><option>에어컨</option>
+          <option>TV</option><option>청소기</option><option>전자레인지</option><option>기타</option>
+        </select>
+      </div>
+      <div class="field"><label>구매일</label><input id="pDate" type="date"></div>
+      <div class="field"><label>메모 (선택)</label><input id="pMemo" placeholder="모델명, 보증기간 등"></div>
+      <button class="primary" type="submit">저장하기</button>
+    </form>
+
+    <form id="taskForm" style="display:none">
+      <div class="field"><label>관리 항목</label><input id="tName" placeholder="예: 필터 청소" required></div>
+      <div class="field"><label>연결할 제품</label><select id="tProduct" required></select></div>
+      <div class="field"><label>관리 예정일</label><input id="tDate" type="date" required></div>
+      <div class="field"><label>반복 주기</label>
+        <select id="tInterval">
+          <option value="0">반복 없음</option><option value="7">매주</option>
+          <option value="30">매월</option><option value="90">3개월</option>
+          <option value="180">6개월</option><option value="365">매년</option>
+        </select>
+      </div>
+      <button class="primary" type="submit">일정 저장하기</button>
+    </form>
+    <p class="note">저장한 내용은 현재 사용 중인 브라우저에 보관됩니다. 브라우저 데이터 삭제 시 사라질 수 있어요.</p>
+  </div>
 </div>
 
 <script>
-const KEY="carelog_v21";
-let data={products:[],tasks:[],history:[]};
+const STORAGE_KEY = "carelog_v21";
+let data = {products:[], tasks:[], history:[]};
 
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||"null");
- if(saved){
-  data.products=Array.isArray(saved.products)?saved.products:[];
-  data.tasks=Array.isArray(saved.tasks)?saved.tasks:[];
-  data.history=Array.isArray(saved.history)?saved.history:[];
- }
-}catch(e){}
-
-let mode="product";
-let editingProduct=null;
-
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function persist(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(data));
-  render();
- }catch(e){alert("저장 공간이 부족합니다.");}
+function loadData(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if(saved && typeof saved === "object"){
+      data.products = Array.isArray(saved.products) ? saved.products : [];
+      data.tasks = Array.isArray(saved.tasks) ? saved.tasks : [];
+      data.history = Array.isArray(saved.history) ? saved.history : [];
+    }
+  } catch(e) {
+    console.error("저장 데이터 읽기 오류", e);
+  }
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function saveData(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch(e) {
+    alert("저장에 실패했어요. 브라우저 저장 공간을 확인해 주세요.");
+    return false;
+  }
 }
-function today(){
- const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function productName(p){return p.name || p.productName || p.title || "이름 없는 제품"}
+function productIcon(p){
+  const c=p.category || p.type || "";
+  if(c.includes("냉장"))return "🧊";
+  if(c.includes("세탁"))return "🧺";
+  if(c.includes("에어컨"))return "❄️";
+  if(c.includes("TV"))return "📺";
+  if(c.includes("청소"))return "🧹";
+  if(c.includes("전자"))return "🍽️";
+  return "🏠";
 }
-function diff(date){
- if(!date)return 999999;
- return Math.round((new Date(date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000);
+function taskTitle(t){return t.title || t.name || t.taskName || "관리 일정"}
+function taskProductId(t){return t.productId || t.applianceId || ""}
+function taskDate(t){return t.dueDate || t.date || t.nextDate || ""}
+function getProduct(id){return data.products.find(p=>String(p.id)===String(id))}
+function formatDate(d){
+  if(!d)return "날짜 미정";
+  const x=new Date(d+"T00:00:00");
+  return isNaN(x) ? d : x.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"});
 }
-function openModal(type,productId=null){
- mode=type;
- editingProduct=productId;
- document.getElementById("form").reset();
- const isProduct=type==="product";
- document.getElementById("modalTitle").textContent=
- isProduct?(productId?"가전제품 수정":"가전제품 등록"):"관리 일정 추가";
- document.getElementById("productFields").style.display=isProduct?"block":"none";
- document.getElementById("taskFields").style.display=isProduct?"none":"block";
- if(isProduct&&productId){
-  const p=data.products.find(x=>x.id===productId);
-  if(!p)return;
-  name.value=p.name;
-  brand.value=p.brand||"";
-  category.value=p.category||"기타";
-  purchase.value=p.purchase||"";
- }
- if(!isProduct){
-  if(!data.products.length){alert("먼저 제품을 등록해 주세요.");return;}
-  fillSelect();
-  taskDate.value=today();
- }
- modal.classList.add("show");
+function daysLeft(d){
+  if(!d)return null;
+  const a=new Date();a.setHours(0,0,0,0);
+  const b=new Date(d+"T00:00:00");
+  if(isNaN(b))return null;
+  return Math.ceil((b-a)/86400000);
 }
-function closeModal(){modal.classList.remove("show")}
-function fillSelect(){
- taskProduct.innerHTML=data.products.map(p=>
- `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+function taskStatus(t){
+  const n=daysLeft(taskDate(t));
+  if(n===null)return "날짜 미정";
+  if(n<0)return `${Math.abs(n)}일 지남`;
+  if(n===0)return "오늘 관리";
+  return `${n}일 남음`;
 }
-form.addEventListener("submit",e=>{
- e.preventDefault();
- if(mode==="product"){
-  const item={
-   id:editingProduct||id(),
-   name:document.getElementById("name").value.trim(),
-   brand:document.getElementById("brand").value.trim(),
-   category:document.getElementById("category").value,
-   purchase:document.getElementById("purchase").value
-  };
-  if(!item.name)return;
-  if(editingProduct){
-   data.products=data.products.map(p=>p.id===editingProduct?item:p);
-  }else data.products.push(item);
- }else{
-  data.tasks.push({
-   id:id(),
-   productId:document.getElementById("taskProduct").value,
-   name:document.getElementById("taskName").value.trim(),
-   date:document.getElementById("taskDate").value,
-   interval:Number(document.getElementById("interval").value)||0
-  });
- }
- closeModal();
- persist();
-});
-function completeTask(taskId){
- const t=data.tasks.find(x=>x.id===taskId);
- if(!t)return;
- if(!confirm("관리를 완료 처리할까요?"))return;
- const p=data.products.find(x=>x.id===t.productId);
- data.history.unshift({name:t.name,product:p?.name||"제품 없음",date:today()});
- if(t.interval>0){
-  const next=new Date(t.date+"T00:00:00");
-  next.setDate(next.getDate()+t.interval);
-  t.date=next.getFullYear()+"-"+String(next.getMonth()+1).padStart(2,"0")+"-"+String(next.getDate()).padStart(2,"0");
- }else{
-  data.tasks=data.tasks.filter(x=>x.id!==taskId);
- }
- persist();
+function taskCard(t){
+  const p=getProduct(taskProductId(t));
+  const n=daysLeft(taskDate(t));
+  const status=n===null?"날짜 미정":n<0?"기한 지남":n===0?"오늘 관리":`${n}일 남음`;
+  return `<div class="task">
+    <div class="task-icon">◷</div>
+    <div class="task-info"><strong>${esc(taskTitle(t))}</strong>
+    <p>${esc(p?productName(p):"연결된 제품 없음")} · ${esc(formatDate(taskDate(t)))}</p></div>
+    <span class="pill">${esc(status)}</span>
+    <button class="delete" onclick="completeTask('${esc(t.id)}')" title="완료">✓</button>
+  </div>`;
 }
-function deleteTask(taskId){
- if(!confirm("관리 일정을 삭제할까요?"))return;
- data.tasks=data.tasks.filter(t=>t.id!==taskId);
- persist();
-}
-function deleteProduct(productId){
- if(!confirm("제품과 관련 일정도 삭제할까요?"))return;
- data.products=data.products.filter(p=>p.id!==productId);
- data.tasks=data.tasks.filter(t=>t.productId!==productId);
- persist();
+function productCard(p){
+  const idValue=esc(p.id);
+  return `<div class="product">
+    <div class="product-icon">${productIcon(p)}</div>
+    <div class="product-info"><strong>${esc(productName(p))}</strong>
+    <p>${esc(p.category || p.type || "가전제품")} · ${esc(p.purchaseDate || p.date || "구매일 미등록")}</p>
+    ${p.memo?`<p>${esc(p.memo)}</p>`:""}</div>
+    <button class="delete" onclick="deleteProduct('${idValue}')">삭제</button>
+  </div>`;
 }
 function render(){
- const due=data.tasks.filter(t=>diff(t.date)<=7).length;
- document.getElementById("total").textContent=data.products.length;
- document.getElementById("due").textContent=due;
- const sorted=[...data.tasks].sort((a,b)=>a.date.localeCompare(b.date));
- upcoming.innerHTML=sorted.length?sorted.map(t=>{
-  const p=data.products.find(x=>x.id===t.productId);
-  const d=diff(t.date);
-  const status=d<0?"예정일 지남":d===0?"오늘 관리":`D-${d}`;
-  return `<div class="card"><div class="card-top">
-  <div><h3>${esc(t.name)}</h3><p class="muted">${esc(p?.name||"제품 없음")} · ${esc(t.date)}</p>
-  <span class="tag ${d<=7?"due":""}">${status}</span></div>
-  <div style="display:flex;flex-direction:column;gap:7px">
-  <button class="action complete" onclick="completeTask('${esc(t.id)}')">완료</button>
-  <button class="action delete" onclick="deleteTask('${esc(t.id)}')">삭제</button>
-  </div></div></div>`;
- }).join(""):'<div class="empty"><strong>예정된 관리가 없어요</strong>관리 일정을 추가해 보세요.</div>';
- products.innerHTML=data.products.length?data.products.map(p=>{
-  const count=data.tasks.filter(t=>t.productId===p.id).length;
-  return `<div class="card"><div class="card-top">
-  <div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.brand||"브랜드 미입력")} · ${esc(p.category)}</p>
-  <span class="tag">관리 일정 ${count}개</span></div>
-  <div style="display:flex;flex-direction:column;gap:7px">
-  <button class="action edit" onclick="openModal('product','${esc(p.id)}')">수정</button>
-  <button class="action delete" onclick="deleteProduct('${esc(p.id)}')">삭제</button>
-  </div></div></div>`;
- }).join(""):'<div class="empty"><strong>등록된 가전이 없어요</strong>아래 제품 등록 버튼을 눌러주세요.</div>';
- history.innerHTML=data.history.length?data.history.slice(0,30).map(h=>
- `<div class="history"><strong>${esc(h.name)}</strong><p class="muted">${esc(h.product)} · ${esc(h.date)} 완료</p></div>`
- ).join(""):'<div class="empty">아직 관리 이력이 없어요.</div>';
+  const pending=data.tasks.filter(t=>!t.completed);
+  document.getElementById("productCount").textContent=data.products.length;
+  document.getElementById("taskCount").textContent=pending.length;
+  document.getElementById("heroCount").textContent=data.products.length+"개의 가전제품";
+  const sorted=[...pending].sort((a,b)=>(taskDate(a)||"9999").localeCompare(taskDate(b)||"9999"));
+  document.getElementById("homeTasks").innerHTML=sorted.length?sorted.slice(0,3).map(taskCard).join(""):'<div class="empty">아직 등록된 관리 일정이 없어요.</div>';
+  document.getElementById("allTasks").innerHTML=sorted.length?sorted.map(taskCard).join(""):'<div class="empty">관리 일정을 추가해 보세요.</div>';
+  document.getElementById("homeProducts").innerHTML=data.products.length?data.products.slice(0,3).map(productCard).join(""):'<div class="empty">첫 번째 가전제품을 등록해 보세요.</div>';
+  document.getElementById("allProducts").innerHTML=data.products.length?data.products.map(productCard).join(""):'<div class="empty">등록된 제품이 없어요.</div>';
+  document.getElementById("history").innerHTML=data.history.length?
+    [...data.history].reverse().slice(0,20).map(h=>`<div class="history-item">✓ ${esc(h.title || h.name || "관리 완료")} <span style="color:#89938b">· ${esc(h.date || "")}</span></div>`).join("") :
+    '<div class="empty">아직 완료한 관리 기록이 없어요.</div>';
 }
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+function switchPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(name+"Page").classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>switchPage(b.dataset.page)));
+
+function openProduct(){
+  document.getElementById("productForm").style.display="block";
+  document.getElementById("taskForm").style.display="none";
+  document.getElementById("modalTitle").textContent="새 가전제품 등록";
+  document.getElementById("productForm").reset();
+  document.getElementById("overlay").classList.add("show");
+}
+function openTask(){
+  if(!data.products.length){
+    alert("먼저 가전제품을 등록해 주세요.");
+    openProduct();return;
+  }
+  const select=document.getElementById("tProduct");
+  select.innerHTML=data.products.map(p=>`<option value="${esc(p.id)}">${esc(productName(p))}</option>`).join("");
+  document.getElementById("taskForm").reset();
+  document.getElementById("productForm").style.display="none";
+  document.getElementById("taskForm").style.display="block";
+  document.getElementById("modalTitle").textContent="관리 일정 추가";
+  document.getElementById("overlay").classList.add("show");
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+document.getElementById("overlay").addEventListener("click",e=>{
+  if(e.target.id==="overlay")closeModal();
+});
+
+document.getElementById("productForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("pName").value.trim();
+  if(!name){alert("제품 이름을 입력해 주세요.");return;}
+  const product={
+    id:id(),name,
+    category:document.getElementById("pCategory").value,
+    purchaseDate:document.getElementById("pDate").value,
+    memo:document.getElementById("pMemo").value.trim()
+  };
+  data.products.push(product);
+  if(saveData()){
+    closeModal();render();switchPage("products");
+    alert("가전제품이 저장됐어요!");
+  } else {
+    data.products.pop();
+  }
+});
+document.getElementById("taskForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=document.getElementById("tName").value.trim();
+  const date=document.getElementById("tDate").value;
+  if(!title || !date){alert("관리 항목과 날짜를 입력해 주세요.");return;}
+  const task={
+    id:id(),title,productId:document.getElementById("tProduct").value,
+    dueDate:date,interval:Number(document.getElementById("tInterval").value),
+    completed:false
+  };
+  data.tasks.push(task);
+  if(saveData()){
+    closeModal();render();switchPage("schedule");
+    alert("관리 일정이 저장됐어요!");
+  } else {
+    data.tasks.pop();
+  }
+});
+function completeTask(taskId){
+  const index=data.tasks.findIndex(t=>String(t.id)===String(taskId));
+  if(index<0)return;
+  const task=data.tasks[index];
+  const today=new Date().toISOString().slice(0,10);
+  data.history.push({id:id(),title:taskTitle(task),date:today});
+  if(Number(task.interval)>0){
+    const next=new Date((taskDate(task)||today)+"T00:00:00");
+    next.setDate(next.getDate()+Number(task.interval));
+    task.dueDate=next.toISOString().slice(0,10);
+    task.completed=false;
+  }else{
+    data.tasks.splice(index,1);
+  }
+  if(!saveData()){
+    loadData();
+  }
+  render();
+}
+function deleteProduct(productId){
+  if(!confirm("이 제품을 삭제할까요? 연결된 관리 일정도 함께 삭제됩니다."))return;
+  data.products=data.products.filter(p=>String(p.id)!==String(productId));
+  data.tasks=data.tasks.filter(t=>String(taskProductId(t))!==String(productId));
+  if(saveData())render();else loadData();
+}
+loadData();
 render();
 </script>
 </body>
